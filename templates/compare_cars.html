@@ -1,0 +1,18 @@
+<!-- compare_cars.html -->
+<h1>Compare Cars</h1>
+
+<form action="{% url 'compare_cars' %}" method="post">
+  {% csrf_token %}
+  <div>
+    {% for car in cars %}
+    <div class="car">
+      <h2>{{ car.make }} {{ car.model }}</h2>
+      
+      <label>
+        <input type="checkbox" name="compare_car" value="{{ car.id }}"> Compare
+      </label>
+    </div>
+    {% endfor %}
+  </div>
+  <button type="submit">Compare Selected Cars</button>
+</form>

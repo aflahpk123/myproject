@@ -1,0 +1,319 @@
+<!-- 
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV Charging Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #2a84d2;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .container {
+            display: flex;
+            width: 90%;
+            margin: 20px auto;
+        }
+        /* Sidebar styles */
+        .sidebar {
+            width: 250px;
+            background-color: #343a40;
+            color: white;
+            padding-top: 20px;
+            min-height: 100vh;
+            position: fixed;
+        }
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 15px;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        .sidebar a:hover {
+            background-color: #575757;
+        }
+        /* Main content styles */
+        .main-content {
+            margin-left: 270px;
+            width: calc(100% - 270px);
+            padding: 20px;
+        }
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .dashboard-header h2 {
+            margin: 0;
+        }
+        .section {
+            background-color: #fff;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .section h3 {
+            margin-top: 0;
+        }
+        .card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 15px;
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        .card span {
+            font-weight: 500;
+        }
+        .card .status {
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .status.active {
+            background-color: #5cb85c;
+            color: white;
+        }
+        .status.inactive {
+            background-color: #d9534f;
+            color: white;
+        }
+        .chart-container {
+            display: flex;
+            justify-content: space-around;
+        }
+        .chart-box {
+            width: 45%;
+            padding: 20px;
+            background-color: #f8f8f8;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        footer {
+            background-color: #2a84d2;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>EV Charging System Admin Dashboard</h1>
+</header>
+
+<div class="container">
+    
+    <div class="sidebar">
+        <a href="#">Dashboard</a>
+        <a href="#">Manage Stations</a>
+        <a href="#">Manage Users</a>
+        <a href="#">Analytics</a>
+        <a href="#">System Settings</a>
+        <a href="#">Notifications</a>
+        <a href="#">Logout</a>
+    </div>
+
+  
+    <div class="main-content">
+        <div class="dashboard-header">
+            <h2>Overview</h2>
+            <div>
+                <span>Admin: Jane Doe</span> | <span>Last Login: 2024-12-25</span>
+            </div>
+        </div>
+
+        
+        <div class="section">
+            <h3>Active Charging Sessions</h3>
+            <div class="card">
+                <span>Station #24</span>
+                <span>Status: <span class="status active">Charging</span></span>
+            </div>
+            <div class="card">
+                <span>Station #15</span>
+                <span>Status: <span class="status inactive">Idle</span></span>
+            </div>
+            <div class="card">
+                <span>Station #42</span>
+                <span>Status: <span class="status active">Charging</span></span>
+            </div>
+        </div>
+
+      
+        <div class="section">
+            <h3>Station Management</h3>
+            <div class="card">
+                <span>Total Stations: 150</span>
+                <span>Active: 120</span>
+            </div>
+            <div class="card">
+                <span>Offline Stations: 5</span>
+                <span>Maintenance: 25</span>
+            </div>
+        </div>
+
+        
+        <div class="section">
+            <h3>User Management</h3>
+            <div class="card">
+                <span>Total Users: 10,000</span>
+                <span>Active Users: 8,500</span>
+            </div>
+            <div class="card">
+                <span>Banned Users: 50</span>
+                <span>VIP Users: 300</span>
+            </div>
+        </div>
+
+        
+        <div class="section">
+            <h3>Analytics</h3>
+            <div class="chart-container">
+                <div class="chart-box">
+                    <h4>Charging Activity</h4>
+                    
+                    <div style="background-color: #f0ad4e; height: 200px; color: white; text-align: center; line-height: 200px;">Chart 1</div>
+                </div>
+                <div class="chart-box">
+                    <h4>Revenue</h4>
+                
+                    <div style="background-color: #5bc0de; height: 200px; color: white; text-align: center; line-height: 200px;">Chart 2</div>
+                </div>
+            </div>
+        </div>
+
+      
+        <div class="section">
+            <h3>Recent Notifications</h3>
+            <div class="card">
+                <span>New Charging Station Added at Location #28</span>
+                <span>Date: 2024-12-20</span>
+            </div>
+            <div class="card">
+                <span>User John Doe reported an issue at Station #15</span>
+                <span>Date: 2024-12-19</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>EV Charging System Admin Dashboard | All Rights Reserved</p>
+</footer>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Global Trade App</title>
+</head>
+<body style="font-family: 'Arial', sans-serif; background-color: #f4f4f4; margin: 0; padding: 0;">
+
+    <!-- Navigation Bar -->
+    <nav style="background-color: #007AFF; padding: 20px 0; color: white; text-align: center;">
+        <div style="width: 80%; margin: 0 auto;">
+            <a href="index.html" style="color: white; font-size: 1.5rem; text-decoration: none;">Global Trade App</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section style="background-image: url("https://static.vecteezy.com/system/resources/previews/017/398/047/original/futuristic-mission-concept-an-arrow-and-darts-target-glowing-symbols-and-text-technology-abstract-mission-illustration-graphic-design-concept-of-business-mission-glow-in-the-dark-background-vector.jpg"); background-size: cover; background-position: center; height: 400px; color: white; text-align: center; display: flex; justify-content: center; align-items: center;">
+        <div>
+            <h1 style="font-size: 3rem; margin-bottom: 10px;">Our Mission</h1>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto;">Revolutionizing the future of transportation through innovation, sustainability, and customer-focused solutions.</p>
+        </div>
+    </section>
+
+    <!-- Intro Text -->
+    <section style="background-color: white; padding: 50px 0; text-align: center;">
+        <div style="width: 80%; margin: 0 auto;">
+            <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto;">Global Trade App is committed to delivering exceptional electric vehicles and offering reliable charging services to empower a sustainable future.</p>
+        </div>
+    </section>
+
+    <!-- Core Values Section -->
+    <section style="background-color: #f7f7f7; padding: 50px 0;">
+        <div style="width: 80%; margin: 0 auto; text-align: center;">
+            <h2 style="margin-bottom: 30px;">Our Core Values</h2>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; text-align: center;">
+                <div style="background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); transition: transform 0.3s;">
+                    <img src="https://cdn1.iconfinder.com/data/icons/ecology-environment-16/64/Save-World-ecology-environment-sustainability-earth-1024.png" style="width: 60px; height: 60px; margin-bottom: 15px;">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 10px;">Sustainability</h3>
+                    <p style="font-size: 1rem; color: #555;">Committed to reducing carbon footprints and promoting renewable energy.</p>
+                </div>
+                <div style="background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); transition: transform 0.3s;">
+                    <img src="https://c8.alamy.com/comp/HY86HY/innovation-vector-blue-flat-icon-on-white-background-HY86HY.jpg" style="width: 60px; height: 60px; margin-bottom: 15px;">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 10px;">Innovation</h3>
+                    <p style="font-size: 1rem; color: #555;">Constantly evolving with cutting-edge technology to stay ahead of the curve.</p>
+                </div>
+                <div style="background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); transition: transform 0.3s;">
+                    <img src="https://cdn2.vectorstock.com/i/1000x1000/98/31/customer-focus-icon-flat-design-vector-7339831.jpg" style="width: 60px; height: 60px; margin-bottom: 15px;">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 10px;">Customer Focus</h3>
+                    <p style="font-size: 1rem; color: #555;">Our customers are at the heart of everything we do, ensuring quality and satisfaction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section style="background-color: white; padding: 50px 0;">
+        <div style="width: 80%; margin: 0 auto; text-align: center;">
+            <h2 style="margin-bottom: 30px;">Our Journey</h2>
+            <div style="display: flex; flex-direction: column; align-items: center;">
+                <div style="background-color: #f7f7f7; padding: 20px; margin: 10px 0; border-radius: 8px; width: 80%;">
+                    <span style="font-weight: bold; font-size: 1.2rem; display: block; margin-bottom: 10px;">2015</span>
+                    <p style="font-size: 1rem;">Founded with a mission to build sustainable electric vehicles and provide reliable charging solutions.</p>
+                </div>
+                <div style="background-color: #f7f7f7; padding: 20px; margin: 10px 0; border-radius: 8px; width: 80%;">
+                    <span style="font-weight: bold; font-size: 1.2rem; display: block; margin-bottom: 10px;">2018</span>
+                    <p style="font-size: 1rem;">Launched our first fully electric car model and charging service network.</p>
+                </div>
+                <div style="background-color: #f7f7f7; padding: 20px; margin: 10px 0; border-radius: 8px; width: 80%;">
+                    <span style="font-weight: bold; font-size: 1.2rem; display: block; margin-bottom: 10px;">2023</span>
+                    <p style="font-size: 1rem;">Expanded to global markets with a complete EV lineup and enhanced charging infrastructure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section style="background-color: #333; color: white; padding: 50px 0; text-align: center;">
+        <div style="width: 80%; margin: 0 auto;">
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Interested in learning more? Get in touch with us!</p>
+            <a href="contact.html" style="background-color: #FF6F61; color: white; padding: 10px 30px; font-size: 1.2rem; text-decoration: none; border-radius: 5px; transition: background-color 0.3s;">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background-color: #007AFF; color: white; padding: 20px 0; text-align: center;">
+        <div style="width: 80%; margin: 0 auto;">
+            <p style="font-size: 1rem;">© 2025 Global Trade App. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

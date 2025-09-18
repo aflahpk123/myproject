@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Charging Assistant</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; }
+        #chatbox { width: 50%; margin: auto; }
+        #messages { border: 1px solid #ccc; height: 300px; overflow-y: auto; padding: 10px; }
+        input, button { padding: 10px; margin: 10px; }
+    </style>
+</head>
+<body>
+
+<h2>EV Charging AI Assistant</h2>
+<div id="chatbox">
+    <div id="messages"></div>
+    <input type="text" id="userInput" placeholder="Ask about EV charging...">
+    <button onclick="sendMessage()">Ask AI</button>
+</div>
+
+<script>
+function sendMessage() {
+    var userMessage = document.getElementById("userInput").value;
+    var chatBox = document.getElementById("messages");
+
+    chatBox.innerHTML += `<p><b>You:</b> ${userMessage}</p>`;
+    document.getElementById("userInput").value = '';
+
+    fetch('/ai/chat/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `message=${userMessage}`
+    })
+    .then(response => response.json())
+    .then(data => {
+        chatBox.innerHTML += `<p><b>AI:</b> ${data.reply}</p>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+    });
+}
+</script>
+
+</body>
+</html>

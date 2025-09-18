@@ -1,0 +1,18 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>My Wallet</title>
+    
+</head>
+<body>
+    <div class="container">
+        <h1>My Wallet</h1>
+        {% if wallet %}
+            <p>Current Balance: ${{ wallet.balance }}</p>
+        {% else %}
+            <p>No wallet found. Please contact support.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
+ 
